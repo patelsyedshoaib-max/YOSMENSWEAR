@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --color-obsidian: #0B0B0C;
+  --color-charcoal: #141416;
+  --color-slate-ink: #1C1C20;
+  --color-ivory: #F8F7F4;
+  --color-stone-muted: #A9A69E;
+  --color-gold: #C9A24B;
+  --color-gold-light: #E2C478;
+  --color-gold-deep: #9A782E;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #0B0B0C;
+    color: #F8F7F4;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, .font-editorial {
+    font-family: var(--font-serif);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.gold-shimmer {
+  background: linear-gradient(
+    115deg,
+    rgba(201, 162, 75, 0) 20%,
+    rgba(226, 196, 120, 0.22) 50%,
+    rgba(201, 162, 75, 0) 80%
+  );
+  background-size: 220% 100%;
+  animation: yosShimmer 3.6s ease-in-out infinite;
+}
+
+@keyframes yosShimmer {
+  0% {
+    background-position: 130% 0;
+  }
+  100% {
+    background-position: -130% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gold-shimmer {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
